@@ -52,6 +52,8 @@
   <div class="mb-3">
     <label class="form-label fw-semibold"><%= t("organizations.form.links_label") %></label>
     <div class="form-text mt-0 mb-2"><%= t("organizations.form.links_hint") %></div>
+    <%# Keeps organization[links] in the request when every row is removed, so the links get cleared %>
+    <%= hidden_field_tag "organization[links][]", "", id: nil %>
     <div id="organizations-links-container" class="d-flex flex-column gap-2 mb-2"
      data-logo-github="<%= helpers.asset_path('logos/github-logo-circle.png') %>"
      data-logo-x="<%= helpers.asset_path('logos/twitter-x.png') %>"
