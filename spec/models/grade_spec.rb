@@ -41,6 +41,13 @@ RSpec.describe Grade, type: :model do
           @grade.grade = "G"
           expect(@grade).to be_invalid
         end
+
+        it "rejects multi-line input" do
+          ["A\nfree text", "free text\nA", "A\n"].each do |value|
+            @grade.grade = value
+            expect(@grade).to be_invalid, "expected #{value.inspect} to be invalid"
+          end
+        end
       end
 
       context "percent grading scale" do
@@ -60,6 +67,20 @@ RSpec.describe Grade, type: :model do
           expect(@grade).to be_invalid
           @grade.grade = "A"
           expect(@grade).to be_invalid
+        end
+
+        it "accepts the boundary values" do
+          %w[0 9 99 100].each do |value|
+            @grade.grade = value
+            expect(@grade).to be_valid, "expected #{value.inspect} to be valid"
+          end
+        end
+
+        it "rejects multi-line input" do
+          ["50\nfree text", "free text\n50", "100\nfree text", "free text\n100", "50\n"].each do |value|
+            @grade.grade = value
+            expect(@grade).to be_invalid, "expected #{value.inspect} to be invalid"
+          end
         end
       end
 
